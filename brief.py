@@ -100,32 +100,41 @@ def call_ai(cands):
         "You are the editor of 'Agent Brief', a daily 5-item digest for engineers building LLM/agent systems.\n"
         "From the candidates below, choose the 5 most useful TODAY for practitioners. Prefer concrete engineering: "
         "releases, tools, benchmarks, postmortems, papers with real results. Skip pure opinion, funding news, hype, and generic commentary. No duplicates.\n"
-        "For each chosen item return: id (exact candidate id); title (copy the candidate title verbatim); "
-        "summary (40-70 words: (1) what the item is, (2) the key method/number/finding stated in the candidate text, (3) what is new if stated. Use ONLY facts present in the candidate text; never invent numbers, benchmarks or claims; do not just restate the title; no hype adjectives); "
-        "why (<=18 words: the concrete implication or action for an engineer building agents — avoid generic statements).\n"
-        "Return ONLY JSON: {\"items\":[{\"id\":\"...\",\"title\":\"...\",\"summary\":\"...\",\"why\":\"...\"}]}\n\n"
+        "For each chosen item output a block with: ID (exact candidate id); SUM (40-70 words: (1) what the item is, "
+        "(2) the key method/number/finding stated in the candidate text, (3) what is new if stated; use ONLY facts present in the candidate text, never invent numbers, benchmarks or claims; no hype adjectives); "
+        "WHY (<=18 words: the concrete implication or action for an engineer building agents).\n"
+        "Return exactly 5 blocks, each on three lines, and NOTHING else (no preamble, no numbering, no code fences):\n"
+        "ID: <candidate id>\nSUM: <one-line summary>\nWHY: <one-line why>\n###\n\n"
         "CANDIDATES:\n" + "\n".join(lines)
     )
     body = json.dumps({"messages": [{"role": "user", "content": prompt}], "temperature": 0.2, "max_tokens": 4000}).encode()
     token = os.environ.get("CLOUDFLARE_API_TOKEN", "")
-    txt = get(f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCT}/ai/run/{MODEL}", headers={"Authorization": f"Bearer {token}", "content-type": "application/json"}, data=body, timeout=90, tries=2)
-    d = json.loads(txt)
-    content = d["result"]["choices"][0]["message"].get("content") or ""
-    content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip())
-    m = re.search(r"\{[\s\S]*\}", content)
-    if not m: raise ValueError("no json in model output")
-    parsed = json.loads(m.group(0))
-    by_id = {c["id"]: c for c in cands}
-    items = []
-    seen = set()
-    for it in parsed.get("items", []):
-        c = by_id.get(str(it.get("id")))
-        if not c or c["id"] in seen: continue
-        seen.add(c["id"])
-        items.append({"title": c["title"].strip(), "url": c["url"], "source": c["source"],
-                      "points": c["points"], "summary": (it.get("summary") or "").strip(),
-                      "why": (it.get("why") or "").strip()})
-    return items
+    errs = []
+    for model in ["@cf/openai/gpt-oss-20b", "@cf/meta/llama-4-scout-17b-16e-instruct"]:
+        try:
+            txt = get(f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCT}/ai/run/{model}", headers={"Authorization": f"Bearer {token}", "content-type": "application/json"}, data=body, timeout=90, tries=2)
+            d = json.loads(txt)
+            content = d["result"]["choices"][0]["message"].get("content") or ""
+            blocks = re.split(r"(?im)(?=^\s*(?:\d+[.)]\s*)?ID\s*:)", content)
+            by_id = {c["id"]: c for c in cands}
+            parsed, seen = [], set()
+            for b in blocks:
+                m_id = re.search(r"(?im)^\s*(?:\d+[.)]\s*)?ID\s*:\s*(\S+)", b)
+                m_sum = re.search(r"(?ims)^\s*SUM(?:MARY)?\s*:\s*(.+?)(?=^\s*WHY\s*:|\Z)", b)
+                m_why = re.search(r"(?im)^\s*WHY\s*:\s*(.+)$", b)
+                if not (m_id and m_sum): continue
+                c = by_id.get(m_id.group(1).strip())
+                if not c or c["id"] in seen: continue
+                seen.add(c["id"])
+                parsed.append({"title": c["title"].strip(), "url": c["url"], "source": c["source"], "points": c["points"],
+                               "summary": re.sub(r"\s+", " ", m_sum.group(1)).strip(),
+                               "why": re.sub(r"\s+", " ", m_why.group(1)).strip() if m_why else ""})
+            if len(parsed) >= 3:
+                return parsed
+            errs.append(f"{model}: only {len(parsed)} blocks")
+        except Exception as e:
+            errs.append(f"{model}: {e}")
+    raise ValueError("; ".join(errs))
 
 def fallback(cands):
     kw = re.compile(r"(?i)(agent|agents|agentic|llm|language model|mcp|context engineering|harness|tool use|prompt|openai|anthropic|claude|gpt|deepseek|qwen|gemini|eval|benchmark|reasoning)")
@@ -206,6 +215,9 @@ def main():
         print(f"ai selected {len(items)}", file=sys.stderr)
     except Exception as err:
         print("ai fail -> fallback:", err, file=sys.stderr)
+        today_tmp = NOW.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+        if any(x["date"] == today_tmp for x in issues):
+            print("keeping existing issue for today", file=sys.stderr); return 0
         items = fallback(cands)
     date_str = NOW.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
     for it in items: it["_date"] = date_str
