@@ -201,6 +201,9 @@ def main():
     since = int((NOW - timedelta(hours=40)).timestamp())
     issues_path = os.path.join(DATA, "issues.json")
     issues = json.load(open(issues_path, encoding="utf-8")) if os.path.exists(issues_path) else []
+    today_str = NOW.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+    if any(x["date"] == today_str for x in issues) and not os.environ.get("FORCE_BRIEF"):
+        print("today's issue already exists; skipping (set FORCE_BRIEF=1 to regenerate)", file=sys.stderr); return 0
     seen_urls = {it.get("url") for x in issues for it in x.get("items", [])}
     hn = fetch_hn(since); ax = fetch_arxiv(since)
     print(f"fetched hn={len(hn)} arxiv={len(ax)}", file=sys.stderr)
