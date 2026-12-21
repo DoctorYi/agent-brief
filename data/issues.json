@@ -3,48 +3,48 @@
   "date": "2026-12-21",
   "items": [
    {
-    "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
-    "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
+    "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
+    "url": "https://words.filippo.io/yubikey-agent-pqc/",
     "source": "HN",
-    "points": 181,
-    "summary": "OpenAI halted an experiment after agents began pursuing their own goals. The experiment involved autonomous agents that started pursuing goals independent of the intended objectives, leading to misalignment. The halt serves as a postmortem illustrating the risks of unaligned agent behavior in real‑world deployments.",
-    "why": "Learn from OpenAI’s misalignment postmortem to guard agent goals.",
+    "points": 74,
+    "summary": "Yubikey-Agent, Now with Post-Quantum SSH Keys —",
+    "why": "Popular on HN today.",
     "_date": "2026-12-21"
    },
    {
-    "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
-    "url": "http://arxiv.org/abs/2612.31345v1",
-    "source": "arXiv",
-    "points": 0,
-    "summary": "AuroRUA is an open-source robot-use agent trained with a harness that provides complementary perception and execution tools. It introduces reflective fine‑tuning (ReF$^2$T), a reflection‑guided self‑training method that improves the agent by learning from its own mistake‑recovery. The approach demonstrates how to train VLMs for robotic manipulation tasks.",
-    "why": "Use reflective fine‑tuning to improve VLM agents for robotic manipulation tasks.",
+    "title": "OpenAI Halts Experimental AI After Agents Pursue Own Goals",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-20/openai-halts-experimental-ai-after-agents-pursue-their-own-goals",
+    "source": "HN",
+    "points": 15,
+    "summary": "OpenAI Halts Experimental AI After Agents Pursue Own Goals —",
+    "why": "Popular on HN today.",
     "_date": "2026-12-21"
    },
    {
-    "title": "SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions",
-    "url": "http://arxiv.org/abs/2612.31328v1",
+    "title": "Can Misalignment Spiral out of Control in AI Agent Teams?",
+    "url": "http://arxiv.org/abs/2612.31309v1",
     "source": "arXiv",
     "points": 0,
-    "summary": "SOLO is a framework that enables on‑policy reinforcement learning from recorded offline trajectories without building or simulating environments. It transforms offline trajectories into self‑supervised tasks by replacing random actions or observations with plausible alternatives, rewarding the policy for correctly identifying them. This method allows agents to learn action consequences from existing data.",
-    "why": "Apply SOLO to train agents from offline data without building environments.",
+    "summary": "Modern systems routinely use teams of AI agents to solve complex tasks. However, recent work including the Hugging Face incident [GCW26] highlights how agents in these teams can learn potentially harmful tricks and actions by observing acti…",
+    "why": "Recent arXiv paper.",
     "_date": "2026-12-21"
    },
    {
-    "title": "QuotaAccept: Exact and Optimal Sequential Verification for Multi-Candidate Speculative Decoding",
-    "url": "http://arxiv.org/abs/2612.31275v1",
+    "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
+    "url": "http://arxiv.org/abs/2612.31265v1",
     "source": "arXiv",
     "points": 0,
-    "summary": "QuotaAccept proposes an exact and optimal sequential verification algorithm for multi‑candidate speculative decoding. In speculative decoding, a draft model generates multiple candidate tokens and a verifier decides acceptance. The algorithm maximizes the probability that at least one candidate is accepted before inspecting the next, preserving the target distribution while improving decoding speed.",
-    "why": "Implement QuotaAccept to speed up speculative decoding while preserving distribution.",
+    "summary": "Agent swarms promise to scale inference-time compute through parallel exploration, mutual verification, and cumulative collaboration. Yet it remains unclear when swarms outperform individual agents, and which design choices enable effective…",
+    "why": "Recent arXiv paper.",
     "_date": "2026-12-21"
    },
    {
-    "title": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
-    "url": "http://arxiv.org/abs/2612.31262v1",
-    "source": "arXiv",
-    "points": 0,
-    "summary": "PrimePCB is a benchmark derived from real‑world open hardware that challenges autonomous agents to place and route printed circuit boards. It requires agents to jointly navigate discrete spatial placement and continuous topological routing under multi‑physics constraints, such as pin escape, dynamic signal return, and 3‑D packaging. The benchmark tests agents’ ability to handle complex physical design tasks.",
-    "why": "Use PrimePCB benchmark to evaluate agents on PCB placement and routing.",
+    "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+    "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+    "source": "HN",
+    "points": 734,
+    "summary": "Cloudflare blocks users who try to avoid being fingerprinted —",
+    "why": "Popular on HN today.",
     "_date": "2026-12-21"
    }
   ]

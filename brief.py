@@ -190,11 +190,16 @@ def rss(issues):
 
 def main():
     since = int((NOW - timedelta(hours=40)).timestamp())
+    issues_path = os.path.join(DATA, "issues.json")
+    issues = json.load(open(issues_path, encoding="utf-8")) if os.path.exists(issues_path) else []
+    seen_urls = {it.get("url") for x in issues for it in x.get("items", [])}
     hn = fetch_hn(since); ax = fetch_arxiv(since)
     print(f"fetched hn={len(hn)} arxiv={len(ax)}", file=sys.stderr)
-    cands = pick_candidates(hn, ax)
+    hn = [x for x in hn if x["url"] not in seen_urls]
+    ax = [x for x in ax if x["url"] not in seen_urls]
+    cands = [c for c in pick_candidates(hn, ax) if c["url"] not in seen_urls]
     if not cands:
-        print("no candidates", file=sys.stderr); return 1
+        print("no new candidates", file=sys.stderr); return 0
     try:
         items = call_ai(cands)
         if len(items) < 3: raise ValueError(f"too few items {len(items)}")
@@ -204,8 +209,6 @@ def main():
         items = fallback(cands)
     date_str = NOW.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
     for it in items: it["_date"] = date_str
-    issues_path = os.path.join(DATA, "issues.json")
-    issues = json.load(open(issues_path, encoding="utf-8")) if os.path.exists(issues_path) else []
     issues = [x for x in issues if x["date"] != date_str]
     issues.insert(0, {"date": date_str, "items": items})
     json.dump(issues, open(issues_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
