@@ -157,18 +157,38 @@ STYLE = """body{margin:0;background:#fbfaf7;color:#1b1b1b;font:16px/1.6 -apple-s
 h2{font-size:19px;margin:0 0 6px;line-height:1.35}h2 a{color:#1b1b1b;text-decoration:none}h2 a:hover{text-decoration:underline}
 .meta{font-size:12.5px;color:#777;margin:0 0 8px}.why{margin:8px 0 0;padding:8px 12px;background:#f5f1e8;border-radius:8px;font-size:14.5px}
 footer{margin:36px 0 50px;padding-top:16px;border-top:1px solid #e5e2da;color:#777;font-size:13px}
-.nav{font-size:13px;margin-top:8px}.nav a{margin-right:14px}"""
+.nav{font-size:13px;margin-top:8px}.nav a{margin-right:14px}
+.cta{margin:30px 0 10px;padding:18px 20px;border:1px solid #e5e2da;border-radius:12px;background:#fff}
+.cta h3{margin:0 0 4px;font-size:16px}.cta .small{font-size:13px;color:#666;margin:0 0 10px}
+.cta form{display:flex;gap:8px;flex-wrap:wrap}.cta input{flex:1;min-width:180px;padding:9px 11px;border:1px solid #cfcdc6;border-radius:8px;font-size:14px;background:#fff}
+.cta button{padding:9px 14px;border:0;border-radius:8px;background:#1b1b1b;color:#fff;font-size:14px;cursor:pointer}
+.cta button:disabled{opacity:.6}.cta .msg{font-size:12.5px;color:#666;min-height:18px;margin:6px 0 0}
+.pro{margin-top:12px;padding-top:12px;border-top:1px dashed #e5e2da;font-size:13.5px;color:#444}
+.pro button{margin-left:8px;padding:6px 11px;font-size:13px;background:#f5f1e8;color:#1b1b1b;border:1px solid #e5e2da}"""
 
-def page(title, body, date_str, desc):
+API = "https://wtp.dsh-yi.us.ci"
+TRACK = """<script>(function(){var API='https://wtp.dsh-yi.us.ci';function ev(n,m){try{fetch(API+'/api/event',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({name:n,path:location.pathname,meta:m||{}})}).catch(function(){})}catch(e){}}
+ev('brief_view');
+var f=document.getElementById('subForm');if(f){f.addEventListener('submit',function(e){e.preventDefault();var c=document.getElementById('subEmail').value.trim();if(!c)return;fetch(API+'/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contact:c,niche:'agent-brief-email',source:'agent-brief'})}).then(function(r){return r.json()}).then(function(j){document.getElementById('subMsg').textContent=j.ok?'On the list - thank you.':'Could not save your email ('+(j.error||'error')+').';if(j.ok)f.reset();}).catch(function(){document.getElementById('subMsg').textContent='Network error - try again.';});});}
+var b=document.getElementById('intentBtn');if(b){b.addEventListener('click',function(){ev('brief_intent',{price:10});b.disabled=true;document.getElementById('intentMsg').textContent='Noted - thank you. (No payment taken.)';});}
+})();</script>"""
+
+CTA = """<section class="cta" id="subscribe"><h3>Get Agent Brief by email</h3><p class="small">Email edition is opening soon. Leave your address and get it at launch. Daily 5 items, no spam.</p><form id="subForm"><input id="subEmail" type="email" required placeholder="you@example.com"><button type="submit">Notify me</button></form><p id="subMsg" class="msg"></p><div class="pro"><b>Agent Brief Pro — $10/mo</b> · daily brief + full archive + weekly deep dive. <button id="intentBtn" type="button">I would pay $10/mo</button> <span id="intentMsg"></span></div></section>"""
+
+def e(s): return html.escape(str(s or ""), quote=True)
+
+def page(title, body, desc, path="index.html"):
+    canon = "https://doctoryi.github.io/agent-brief/" + ("" if path == "index.html" else path)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(canon)}">
 <link rel="alternate" type="application/rss+xml" title="Agent Brief" href="feed.xml">
 <link rel="stylesheet" href="style.css"></head><body>
 <header><div class="wrap"><div class="brand">Agent <span>Brief</span></div>
 <div class="sub">Five concrete things for people building LLM agents. Evidence over hype. Daily.</div>
 <div class="nav"><a href="index.html">Today</a><a href="archive.html">Archive</a><a href="feed.xml">RSS</a></div></div></header>
-<main class="wrap">{body}</main>
-<footer><div class="wrap">Agent Brief · generated from public sources (Hacker News, arXiv) · <a href="feed.xml">RSS</a> · <a href="archive.html">Archive</a></div></footer></body></html>"""
+<main class="wrap">{body}{CTA}</main>
+<footer><div class="wrap">Agent Brief · generated from public sources (Hacker News, arXiv) · <a href="feed.xml">RSS</a> · <a href="archive.html">Archive</a></div></footer>
+{TRACK}</body></html>"""
 
 def issue_body(date_str, items):
     h = [f'<h1>Agent Brief — {e(date_str)}</h1><div class="date">{len(items)} items · auto-edited</div>']
@@ -190,21 +210,44 @@ def rss(issues):
            '<rss version="2.0"><channel><title>Agent Brief</title><link>https://doctoryi.github.io/agent-brief/</link>',
            '<description>Five concrete things for people building LLM agents.</description><language>en</language>']
     for it in items[:40]:
-        d = it.get("_date") or ""
         out.append(f'<item><title>{html.escape(it["title"])}</title><link>{html.escape(it["url"])}</link>'
-                   f'<guid isPermaLink="true">{html.escape(it["url"])}</guid>'
+                   f'<guid isPermaLink="false">{html.escape(it["url"])}</guid>'
                    f'<description>{html.escape(it.get("summary","") + " Why it matters: " + it.get("why",""))}</description></item>')
     out.append('</channel></rss>')
     return "\n".join(out)
 
+BASE = "https://doctoryi.github.io/agent-brief/"
+
+def write_site(issues):
+    open(os.path.join(DOCS, "style.css"), "w", encoding="utf-8").write(STYLE)
+    for iss in issues:
+        items = [{k: v for k, v in it.items() if not k.startswith("_")} for it in iss["items"]]
+        body = issue_body(iss["date"], items)
+        open(os.path.join(DOCS, f'{iss["date"]}.html'), "w", encoding="utf-8").write(page(f'Agent Brief — {iss["date"]}', body, "Five concrete things for people building LLM agents.", f'{iss["date"]}.html'))
+    latest = issues[0]
+    items = [{k: v for k, v in it.items() if not k.startswith("_")} for it in latest["items"]]
+    open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(page("Agent Brief", issue_body(latest["date"], items), "Five concrete things for people building LLM agents.", "index.html"))
+    arch = '<h1>Archive</h1>' + "".join(f'<p><a href="{e(x["date"])}.html">{e(x["date"])}</a> — {len(x["items"])} items</p>' for x in issues)
+    open(os.path.join(DOCS, "archive.html"), "w", encoding="utf-8").write(page("Agent Brief — Archive", arch, "Archive of Agent Brief issues.", "archive.html"))
+    open(os.path.join(DOCS, "feed.xml"), "w", encoding="utf-8").write(rss(issues))
+    urls = [BASE, BASE + "archive.html"] + [f'{BASE}{x["date"]}.html' for x in issues]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"<url><loc>{e(u)}</loc></url>" for u in urls) + "\n</urlset>\n"
+    open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+    open(os.path.join(DOCS, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n")
+
 def main():
-    since = int((NOW - timedelta(hours=40)).timestamp())
     issues_path = os.path.join(DATA, "issues.json")
     issues = json.load(open(issues_path, encoding="utf-8")) if os.path.exists(issues_path) else []
+    if "--render" in sys.argv:
+        if not issues: print("no issues to render", file=sys.stderr); return 1
+        write_site(issues); print("rendered", len(issues), "issues"); return 0
+    if not issues:
+        issues = []
     today_str = NOW.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
     if any(x["date"] == today_str for x in issues) and not os.environ.get("FORCE_BRIEF"):
         print("today's issue already exists; skipping (set FORCE_BRIEF=1 to regenerate)", file=sys.stderr); return 0
     seen_urls = {it.get("url") for x in issues for it in x.get("items", [])}
+    since = int((NOW - timedelta(hours=40)).timestamp())
     hn = fetch_hn(since); ax = fetch_arxiv(since)
     print(f"fetched hn={len(hn)} arxiv={len(ax)}", file=sys.stderr)
     hn = [x for x in hn if x["url"] not in seen_urls]
@@ -218,23 +261,15 @@ def main():
         print(f"ai selected {len(items)}", file=sys.stderr)
     except Exception as err:
         print("ai fail -> fallback:", err, file=sys.stderr)
-        today_tmp = NOW.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
-        if any(x["date"] == today_tmp for x in issues):
+        if any(x["date"] == today_str for x in issues):
             print("keeping existing issue for today", file=sys.stderr); return 0
         items = fallback(cands)
-    date_str = NOW.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+    date_str = today_str
     for it in items: it["_date"] = date_str
     issues = [x for x in issues if x["date"] != date_str]
     issues.insert(0, {"date": date_str, "items": items})
     json.dump(issues, open(issues_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    open(os.path.join(DOCS, "style.css"), "w").write(STYLE)
-    body = issue_body(date_str, items)
-    open(os.path.join(DOCS, f"{date_str}.html"), "w", encoding="utf-8").write(page(f"Agent Brief — {date_str}", body, date_str, "Five concrete things for people building LLM agents."))
-    idx_body = body
-    open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(page("Agent Brief", idx_body, date_str, "Five concrete things for people building LLM agents."))
-    arch = "<h1>Archive</h1>" + "".join(f'<p><a href="{e(x["date"])}.html">{e(x["date"])}</a> — {len(x["items"])} items</p>' for x in issues)
-    open(os.path.join(DOCS, "archive.html"), "w", encoding="utf-8").write(page("Agent Brief — Archive", arch, date_str, "Archive"))
-    open(os.path.join(DOCS, "feed.xml"), "w", encoding="utf-8").write(rss(issues))
+    write_site(issues)
     print("published", date_str, "items", len(items))
     return 0
 
