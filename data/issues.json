@@ -1,5 +1,55 @@
 [
  {
+  "date": "2026-12-22",
+  "items": [
+   {
+    "title": "Libgit2 v2.0.0 Released",
+    "url": "https://github.com/libgit2/libgit2/releases/tag/v2.0.0",
+    "source": "HN",
+    "points": 26,
+    "summary": "Libgit2 v2.0.0 is released, providing a new version of the libgit2 library. The library is used for Git operations. This is a new release.",
+    "why": "Consider updating dependencies for agent systems that use Git.",
+    "_date": "2026-12-22"
+   },
+   {
+    "title": "Show HN: Vespin – a Slack style workspace for coding agents",
+    "url": "https://vespin.dev/",
+    "source": "HN",
+    "points": 15,
+    "summary": "Vespin is an open-source Slack-style workspace for coding agents. It provides a demo and playground for users to try. This is a new release.",
+    "why": "Explore Vespin as a potential platform for agent collaboration.",
+    "_date": "2026-12-22"
+   },
+   {
+    "title": "Upload your agent logs to accelerate open-source LLM research",
+    "url": "https://commontraces.org/",
+    "source": "HN",
+    "points": 332,
+    "summary": "A call to upload agent logs to accelerate open-source LLM research. No specific method or results are provided. This is a new request.",
+    "why": "Consider contributing logs to support LLM research.",
+    "_date": "2026-12-22"
+   },
+   {
+    "title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
+    "url": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
+    "source": "HN",
+    "points": 314,
+    "summary": "A study finds that the brain adapts to a robotic 'Third Thumb' almost instantly. The study shows rapid brain adaptation. This is a new study.",
+    "why": "Consider research on human adaptation for agent design.",
+    "_date": "2026-12-22"
+   },
+   {
+    "title": "Show HN: I built an HTML tool that decodes HN comment history",
+    "url": "https://abixb.github.io/hindsight/",
+    "source": "HN",
+    "points": 23,
+    "summary": "An HTML tool that decodes HN comment history is built and released. The tool provides a new way to analyze HN comments. This is a new release.",
+    "why": "Explore the tool for insights into HN discussions on agent-related topics.",
+    "_date": "2026-12-22"
+   }
+  ]
+ },
+ {
   "date": "2026-12-21",
   "items": [
    {
