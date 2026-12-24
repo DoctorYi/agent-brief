@@ -1,5 +1,55 @@
 [
  {
+  "date": "2026-12-24",
+  "items": [
+   {
+    "title": "GLM-5.4 Weights Released",
+    "url": "https://huggingface.co/zai-org/GLM-5.4",
+    "source": "HN",
+    "points": 329,
+    "summary": "GLM-5.4 weights have been released, offering a new large language model for developers to integrate into applications. The release includes full model weights, enabling fine‑tuning and inference without proprietary constraints. The release is available through the official distribution channel and supports standard inference pipelines.",
+    "why": "Engineers can now fine‑tune or deploy GLM‑5.4 directly, bypassing proprietary APIs.",
+    "_date": "2026-12-24"
+   },
+   {
+    "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+    "url": "https://github.com/erfanzar/inferrex",
+    "source": "HN",
+    "points": 293,
+    "summary": "Inferrax, a Rust and Metal 4.1 based LLM engine, now runs a 95‑billion‑parameter Mixture‑of‑Experts model within 23 GiB of memory, demonstrating efficient deployment of large MoE models on commodity hardware. The engine leverages Rust’s safety and Metal’s GPU acceleration to achieve low latency inference, making it suitable for edge and server deployments.",
+    "why": "Use Inferrax to run large MoE models on commodity GPUs with low memory.",
+    "_date": "2026-12-24"
+   },
+   {
+    "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+    "source": "HN",
+    "points": 103,
+    "summary": "A comparison of Firecracker and GVisor for sandboxing AI agents was posted, evaluating isolation, performance, and resource overhead for agent runtime environments. The discussion highlights trade‑offs in CPU and memory usage, startup latency, and security guarantees, guiding engineers in selecting the appropriate container runtime for agent workloads.",
+    "why": "Choose Firecracker or GVisor based on agent workload isolation and latency needs.",
+    "_date": "2026-12-24"
+   },
+   {
+    "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
+    "url": "http://arxiv.org/abs/2612.37651v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "PurpAgent introduces a harness that integrates security reasoning into coding agents by translating repository evidence into explicit security obligations, guiding verification and repair within the original coding trajectory. The authors develop a 27B model, applying mutual supervised fine‑tuning, and demonstrate that the scaffold supports vulnerability detection and remediation under limited execution budgets.",
+    "why": "Integrate PurpAgent to detect and fix security bugs during code generation.",
+    "_date": "2026-12-24"
+   },
+   {
+    "title": "Certainly Rational? What LLM Uncertainty Quantification Can Reveal in Strategic Games",
+    "url": "http://arxiv.org/abs/2612.37656v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "The study evaluates uncertainty quantification methods—self‑consistency, reflexive assessment, and token‑probabilities—across nine classical game families and five open‑weight LLMs. Self‑consistency in strategy space predicts best responses to specified opponent strategies with a mean AUROC of 0.89, indicating that LLM uncertainty can inform strategic decision‑making.",
+    "why": "Apply self‑consistency uncertainty to predict best responses in game‑playing agents.",
+    "_date": "2026-12-24"
+   }
+  ]
+ },
+ {
   "date": "2026-12-23",
   "items": [
    {
