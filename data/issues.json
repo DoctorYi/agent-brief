@@ -1,5 +1,55 @@
 [
  {
+  "date": "2026-12-25",
+  "items": [
+   {
+    "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+    "url": "http://arxiv.org/abs/2612.39766v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "WebsiteBench introduces a benchmark of 70 full‑stack websites built by experts. Each task gives an agent 16 hours to explore a reference site via a browser and rebuild an offline replica without source code access. Evaluation uses 46,916 hidden tests covering page responses, visual fidelity, multi‑step interactions, and state persistence. Eight frontier models achieve 7.3% overall pass rate.",
+    "why": "Use WebsiteBench to quantify web‑agent reconstruction quality and identify model gaps.",
+    "_date": "2026-12-25"
+   },
+   {
+    "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+    "url": "http://arxiv.org/abs/2612.39754v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "H2WA presents a benchmark of 283 tasks on 15 live websites in English and Korean, designed to test agents’ ability to balance helpfulness to the user with harmlessness to others. The benchmark measures controllability by evaluating how models handle conflicting user requests that could harm third parties. Ten models were evaluated without a policy.",
+    "why": "Employ H2WA to evaluate and improve agent policy compliance on real‑world sites.",
+    "_date": "2026-12-25"
+   },
+   {
+    "title": "The Harness: One Agent Harness for Anything that Acts",
+    "url": "http://arxiv.org/abs/2612.39739v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "The Harness is an open platform that converts a foundation model into a policy for any embodiment. Each decision pipeline orders code generation, a learned policy, and a language model: the model writes programs that perceive, act, and self‑check. This approach aims to combine generality of foundation models with efficiency of learned policies.",
+    "why": "Integrate The Harness to streamline multi‑embodiment agent development.",
+    "_date": "2026-12-25"
+   },
+   {
+    "title": "Marlin: Recurrent KV Memory for Looped Language Models",
+    "url": "http://arxiv.org/abs/2612.39723v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "Marlin introduces a parameter‑free recurrent key‑value memory for looped language model decoding. Phase 1 projects hidden states onto the input embedding manifold via differentiable soft decoding; Phase 2 writes them into virtual prefix KV slots after the start token, separating intermediate state from the prompt. This addresses zero‑leakage two‑hop query failures.",
+    "why": "Apply Marlin to improve looped decoding accuracy in large language models.",
+    "_date": "2026-12-25"
+   },
+   {
+    "title": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback",
+    "url": "http://arxiv.org/abs/2612.39703v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "EditRL adapts coding agents to proprietary codebases using agentic reinforcement learning on tasks mined from real developer‑agent sessions. For each task, the method synthesizes a test and verifies execution feedback, enabling adaptation without explicit test suites. This approach targets real‑world editing tasks lacking public tests.",
+    "why": "Use EditRL to fine‑tune coding agents for internal codebases.",
+    "_date": "2026-12-25"
+   }
+  ]
+ },
+ {
   "date": "2026-12-24",
   "items": [
    {
