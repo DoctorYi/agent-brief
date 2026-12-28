@@ -1,5 +1,55 @@
 [
  {
+  "date": "2026-12-28",
+  "items": [
+   {
+    "title": "zLLM: CPU, GPU and NVMe acceleration primitives for local LLMs (Apache-2.0",
+    "url": "https://github.com/MuhammadSadiyev/zllm",
+    "source": "HN",
+    "points": 30,
+    "summary": "zLLM is an Apache-2.0 licensed library that offers CPU, GPU, and NVMe acceleration primitives for local LLM inference, enabling faster execution on diverse hardware.",
+    "why": "Engineers can integrate zLLM to boost local LLM performance across CPU, GPU, and NVMe devices.",
+    "_date": "2026-12-28"
+   },
+   {
+    "title": "Attack yourself using DeepSeek API",
+    "url": "https://news.ycombinator.com/item?id=51062079",
+    "source": "HN",
+    "points": 31,
+    "summary": "Attack yourself using DeepSeek API describes how the author used DeepSeek’s API to scan their own production server’s codebase, discovering a HIGH severity vulnerability and automatically generating an exploit that proved the flaw.",
+    "why": "Engineers can employ LLM APIs to perform internal security audits and generate exploits for identified weaknesses.",
+    "_date": "2026-12-28"
+   },
+   {
+    "title": "Rust's LLM policy doesn't work",
+    "url": "https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work/",
+    "source": "HN",
+    "points": 28,
+    "summary": "Rust's LLM policy doesn't work is a post indicating that a Rust-based policy enforcement mechanism for LLMs fails to function as intended.",
+    "why": "Engineers should validate policy enforcement in Rust implementations before deployment.",
+    "_date": "2026-12-28"
+   },
+   {
+    "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+    "url": "https://tinyapps.org/",
+    "source": "HN",
+    "points": 315,
+    "summary": "Tinyapps.org catalogs software for Windows and Mac that is smaller than 1.44 MB, providing a curated list of lightweight applications for developers.",
+    "why": "Engineers can use tiny apps for quick prototyping or testing agent interactions on minimal resources.",
+    "_date": "2026-12-28"
+   },
+   {
+    "title": "Ask HN: What software is made by humans?",
+    "url": "https://news.ycombinator.com/item?id=51073954",
+    "source": "HN",
+    "points": 58,
+    "summary": "Ask HN: What software is made by humans? is a thread asking for a list of software that was created",
+    "why": "",
+    "_date": "2026-12-28"
+   }
+  ]
+ },
+ {
   "date": "2026-12-27",
   "items": [
    {
