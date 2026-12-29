@@ -1,5 +1,46 @@
 [
  {
+  "date": "2026-12-29",
+  "items": [
+   {
+    "title": "FastAPI now supports MCP (powered by FastMCP)",
+    "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+    "source": "HN",
+    "points": 195,
+    "summary": "FastAPI now supports Message Queueing Protocol (MCP) powered by FastMCP, enabling message queuing capabilities.",
+    "why": "Integrate message queuing into FastAPI for more scalable and fault-tolerant agent systems.",
+    "_date": "2026-12-29"
+   },
+   {
+    "title": "Exploring CPU Caches",
+    "url": "https://david.alvarezrosa.com/posts/exploring-cpu-caches/",
+    "source": "HN",
+    "points": 68,
+    "summary": "An article exploring CPU caches, providing insights into cache hierarchy and memory access patterns.",
+    "why": "Optimize agent system performance by understanding CPU cache implications on compute-intensive tasks.",
+    "_date": "2026-12-29"
+   },
+   {
+    "title": "Running neural nets in Super Mario Bros. via arbitrary code execution",
+    "url": "https://echo.ls/smb1-ace/",
+    "source": "HN",
+    "points": 110,
+    "summary": "A neural network is run in Super Mario Bros. via arbitrary code execution, demonstrating creative applications.",
+    "why": "Explore unconventional approaches to integrating neural networks with existing systems.",
+    "_date": "2026-12-29"
+   },
+   {
+    "title": "Tell HN: I am still not convinced",
+    "url": "https://news.ycombinator.com/item?id=51092820",
+    "source": "HN",
+    "points": 248,
+    "summary": "A discussion on limitations and concerns of AI-generated code, questioning its reliability and maintainability.",
+    "why": "Evaluate AI-generated code output critically for robustness and maintainability in production environments.",
+    "_date": "2026-12-29"
+   }
+  ]
+ },
+ {
   "date": "2026-12-28",
   "items": [
    {
