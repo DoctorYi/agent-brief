@@ -1,5 +1,55 @@
 [
  {
+  "date": "2026-12-30",
+  "items": [
+   {
+    "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+    "url": "https://kantiai.com/",
+    "source": "HN",
+    "points": 212,
+    "summary": "Kanti TTS is an open‑source series of extremely small neural text‑to‑speech models optimized for clean, high‑quality speech of commonly used words. The preview release includes Kanti Tiny (254 KB, 259,878 bytes) and Kanti Small (5.4 MB, 5,678,184 bytes, still in training). Both models run CPU‑only and are free to try on the website.",
+    "why": "Enables low‑resource TTS integration in agents without GPU.",
+    "_date": "2026-12-30"
+   },
+   {
+    "title": "Show HN: Chorus Review – multimodal review to solve the code review bottleneck",
+    "url": "https://buildwithchorus.com/review",
+    "source": "HN",
+    "points": 54,
+    "summary": "Chorus Review is a multimodal code‑review tool built by Ariel at Chorus to address bottlenecks when reviewing large pull requests with AI assistance. The system attempts stacked PRs and spec‑driven development, but notes that large PRs still lose initial context and reasoning. The tool is available for teams using AI‑augmented review workflows.",
+    "why": "Provides a practical workflow for reviewing large AI‑generated code changes.",
+    "_date": "2026-12-30"
+   },
+   {
+    "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+    "url": "https://github.com/colombo-77/trapman",
+    "source": "HN",
+    "points": 44,
+    "summary": "Trapman is an AI honeypot maze designed to trap and slow down attack agents such as ARTEX. It creates an infrastructure world that unravels on the fly, offering bait and password hints while consuming attacker tokens. The system acts as a honeytrap, tarpit, and maze to divert malicious agents.",
+    "why": "Offers a lightweight defense for agent‑based security testing.",
+    "_date": "2026-12-30"
+   },
+   {
+    "title": "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
+    "url": "http://arxiv.org/abs/2612.45385v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "LexA introduces a CPU‑backed lexical adapter that scales post‑training capacity for language model adaptation. It stores an embedding bank on CPU and uses a compact GPU‑resident module, selecting informative lexical patterns from the adaptation corpus and integrating them via context‑dependent gating. This design enables early prefetching, sparse access, and deferred optimizer updates, reducing GPU memory usage.",
+    "why": "Allows efficient PEFT on large models without expanding GPU memory.",
+    "_date": "2026-12-30"
+   },
+   {
+    "title": "DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.45354v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "DSparse is a parallel speculative drafter that leverages sparse attention to reduce the cost of long‑context generation. It observes that a small subset of target attention heads attends to positions whose subsequent tokens match the upcoming continuation, a signal available before drafting. By restricting the drafter to a local window and augmenting with this signal, DSparse enables multiple token proposals in a single forward pass while bounding memory and compute.",
+    "why": "Improves speculative decoding efficiency for long‑sequence LLMs.",
+    "_date": "2026-12-30"
+   }
+  ]
+ },
+ {
   "date": "2026-12-29",
   "items": [
    {
