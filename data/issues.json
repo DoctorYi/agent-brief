@@ -1,5 +1,55 @@
 [
  {
+  "date": "2027-01-01",
+  "items": [
+   {
+    "title": "Steering and certified editing with nearest prototypes",
+    "url": "http://arxiv.org/abs/2612.49148v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "This paper proposes a method for editing facts in a language model by storing prototype points in representation space. To edit a fact, a vector is added only where the model’s representation is close to a stored prototype. Each prototype’s radius is half its distance to the nearest reference text whose predictions must remain unchanged, and no radius is trained. The approach limits edits to nearest prototypes, preserving other outputs.",
+    "why": "Enables targeted fact edits without affecting unrelated model behavior.",
+    "_date": "2027-01-01"
+   },
+   {
+    "title": "The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code",
+    "url": "http://arxiv.org/abs/2612.49132v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "The study measures the price of generating formally verified code across a 30‑task, difficulty‑stratified pilot of the vericoding benchmark’s three verifier ecosystems (Dafny, Verus, Lean 4). It evaluates seven hosted models and three prompting regimes under list‑price token metering with interval‑task clustering. The benchmark reports how often models earn formal verification evidence and the associated API cost.",
+    "why": "Provides concrete cost and success metrics for verified code generation.",
+    "_date": "2027-01-01"
+   },
+   {
+    "title": "FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs",
+    "url": "http://arxiv.org/abs/2612.49125v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "FocusBranch 2 re‑engineers the verification of image classifiers by vectorizing the generator of coverage sets and running the process on GPUs. The new implementation accelerates every stage of the branch‑and‑bound verification, reducing GPU‑hours and leaving only 12 % of instances unresolved. It improves verification throughput compared to earlier tools while maintaining correctness.",
+    "why": "Enables faster robustness verification on GPU hardware.",
+    "_date": "2027-01-01"
+   },
+   {
+    "title": "CD-Spec: Lossless Cross-Block Self-Speculative Decoding for Continuous Diffusion Language Models",
+    "url": "http://arxiv.org/abs/2612.49068v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "Continuous diffusion language models perform iterative bidirectional refinement, but blockwise generation waits for all T refinement steps before starting the next block, limiting speed. The paper shows that a block’s interim predicted token sequence often matches its final output early, and proposes a training‑free, algorithmically lossless cross‑block self‑speculative trajectory that skips later steps without compromising quality.",
+    "why": "Speeds up continuous diffusion decoding without quality loss.",
+    "_date": "2027-01-01"
+   },
+   {
+    "title": "Executable Financial Reasoning in the FinReason Cup: Program Induction and Rule-Based Audit Verification",
+    "url": "http://arxiv.org/abs/2612.49058v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "The FinReason Cup pipeline identifies a question’s template from its number‑masked text, induces an exact‑arithmetic program from released solved instances, and ships only the components that reproduce every gold value. It then checks these components on unlabelled draws against reference programs, enabling executable reasoning without calling a language model at prediction time.",
+    "why": "Provides a fully executable reasoning workflow for financial queries.",
+    "_date": "2027-01-01"
+   }
+  ]
+ },
+ {
   "date": "2026-12-31",
   "items": [
    {
