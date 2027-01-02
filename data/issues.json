@@ -1,5 +1,55 @@
 [
  {
+  "date": "2027-01-02",
+  "items": [
+   {
+    "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+    "url": "http://arxiv.org/abs/2612.51184v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "This paper investigates the effect of minimal inter-agent context on LLM behavior. A 7B instruction-tuned model generates responses, which are then evaluated by four scorer models (8B-32B). The key finding is that a single sentence stating a prior low or high rating influences the evaluator's response.",
+    "why": "Engineers building LLM/agent systems should consider incorporating inter-agent context to improve evaluation and response generation.",
+    "_date": "2027-01-02"
+   },
+   {
+    "title": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
+    "url": "http://arxiv.org/abs/2612.51150v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "This paper proposes a metamorphic testing approach to detect silent handoff failures in agent teams before code exists. The approach aims to identify subtle errors that can cascade into runnable code and corrupt output data or break dependent modules.",
+    "why": "Practitioners can use this approach to catch failures early in the development of multi-agent systems.",
+    "_date": "2027-01-02"
+   },
+   {
+    "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+    "url": "http://arxiv.org/abs/2612.51130v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "The Sapience architecture combines a transformer reader with a persistent, versioned store to enable long-context reasoning and continual learning. The store keeps track of what the model has read and supplies weight-update material, reducing the need for a large context window.",
+    "why": "Engineers can consider using Sapience to improve the performance of LLMs on long-context tasks.",
+    "_date": "2027-01-02"
+   },
+   {
+    "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+    "url": "http://arxiv.org/abs/2612.51122v1",
+    "source": "arXiv",
+    "points": 0,
+    "summary": "LaFree World Model (LaFreeWM) is a label-free pretraining method for action-conditioned JEPA world models. It achieves 75% performance on planning tasks with only 1% labeled episodes, compared to 64-66% for a baseline model with all episodes labeled.",
+    "why": "Practitioners can use LaFreeWM to reduce the need for labeled data in training world models.",
+    "_date": "2027-01-02"
+   },
+   {
+    "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+    "url": "https://ooopsie.dev/",
+    "source": "HN",
+    "points": 144,
+    "summary": "OoOpsie is an out-of-order pipeline simulator and interactive explorer, allowing users to visualize and experiment with different CPU types. The tool provides a visualizer for CPU operations and a selection of CPU types to experiment with.",
+    "why": "Engineers can use OoOpsie to gain a deeper understanding of CPU operations and optimize their code for out-of-order execution.",
+    "_date": "2027-01-02"
+   }
+  ]
+ },
+ {
   "date": "2027-01-01",
   "items": [
    {
